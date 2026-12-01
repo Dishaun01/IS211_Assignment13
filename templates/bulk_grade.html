@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Gradebook | ClassTrack 2.0{% endblock %}
+{% block content %}
+<section class="panel"><p class="eyebrow">BULK GRADE ENTRY</p><h1>{{ quiz.subject }}</h1><p>{{ quiz.quiz_date }} · {{ quiz.number_of_questions }} questions</p><p>Enter or update scores below, then save once. Blank fields leave grades unchanged.</p>
+<form method="post"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Student</th><th>Current score</th><th>Score (0–100)</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.id }}</td><td>{{ student.first_name }} {{ student.last_name }}</td><td>{{ student.score if student.score is not none else 'Not graded' }}</td><td><input aria-label="Score for {{ student.first_name }} {{ student.last_name }}" id="score_{{ student.id }}" name="score_{{ student.id }}" type="number" min="0" max="100" step="1" value="{{ request.form.get('score_' ~ student.id, student.score if student.score is not none else '') }}"></td></tr>{% else %}<tr><td colspan="4">No students enrolled.</td></tr>{% endfor %}
+</tbody></table></div><button {% if not students %}disabled{% endif %}>Save all grades</button><a href="{{ url_for('dashboard') }}">Cancel</a></form></section>
+{% endblock %}

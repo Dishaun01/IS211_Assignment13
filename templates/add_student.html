@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Add Student{% endblock %}
+{% block content %}<section class="panel form-panel"><h1>Add Student</h1><form method="post"><label for="first_name">First Name</label><input id="first_name" name="first_name" value="{{ request.form.get('first_name', '') }}" required><label for="last_name">Last Name</label><input id="last_name" name="last_name" value="{{ request.form.get('last_name', '') }}" required><button>Add Student</button><a href="{{ url_for('dashboard') }}">Cancel</a></form></section>{% endblock %}

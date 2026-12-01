@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Login{% endblock %}
+{% block content %}<section class="panel form-panel"><p class="eyebrow">CLASSTRACK / STAFF ACCESS</p><h1>Teacher Login</h1><p>Sign in to manage your classroom.</p><form method="post" action="{{ url_for('login') }}"><label for="username">Username</label><input id="username" name="username" required autofocus><label for="password">Password</label><input id="password" name="password" type="password" required><button>Log in</button></form></section>{% endblock %}
